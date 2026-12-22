@@ -1,23 +1,30 @@
 import argparse
+
 from databricks.sdk.runtime import spark
-from grid_intelligence import taxis
+
+from grid_intelligence import smart_claims
 
 
 def main():
-    # Process command-line arguments
     parser = argparse.ArgumentParser(
-        description="Databricks job with catalog and schema parameters",
+        description="Ingestão Bronze completa do projeto smart_claims no Databricks.",
     )
-    parser.add_argument("--catalog", required=True)
-    parser.add_argument("--schema", required=True)
+    parser.add_argument("--catalog", default="smart_claims_dev")
+    parser.add_argument("--schema", default="01_bronze")
+    parser.add_argument("--landing-schema", default="00_landing")
+    parser.add_argument("--volume", default="sql_server")
     args = parser.parse_args()
 
-    # Set the default catalog and schema
     spark.sql(f"USE CATALOG {args.catalog}")
     spark.sql(f"USE SCHEMA {args.schema}")
 
-    # Example: just find all taxis from a sample catalog
-    taxis.find_all_taxis().show(5)
+    counts = smart_claims.ingest_all_bronze(
+        catalog=args.catalog,
+        landing_schema=args.landing_schema,
+        volume=args.volume,
+        bronze_schema=args.schema,
+    )
+    print("Resumo da ingestão Bronze:", counts)
 
 
 if __name__ == "__main__":

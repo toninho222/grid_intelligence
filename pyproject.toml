@@ -1,14 +1,14 @@
 [project]
 name = "grid_intelligence"
 version = "0.0.1"
-authors = [{ name = "marcosantonioalveslopes562@gmail.com" }]
+authors = [{ name = "Marcos Antonio Alves Lopes" }]
+
 requires-python = ">=3.10,<3.13"
 dependencies = [
-    # Any dependencies for jobs and pipelines in this project can be added here
-    # See also https://docs.databricks.com/dev-tools/bundles/library-dependencies
-    #
-    # LIMITATION: for pipelines, dependencies are cached during development;
-    # add dependencies to the 'environment' section of your pipeline.yml file instead
+    "databricks-sql-connector>=4.0,<5.0",
+    "databricks-sdk>=0.40",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
 ]
 
 [dependency-groups]
