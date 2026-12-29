@@ -51,3 +51,23 @@ def ingest_all_bronze(
             table_name=table_name,
         )
     return counts
+    
+
+def execute_sql_file(file_name: str) -> int:
+    """Executa, em ordem, todas as consultas de um arquivo SQL do pacote."""
+    from importlib import resources
+
+    sql_text = (
+        resources.files("grid_intelligence")
+        .joinpath("sql", file_name)
+        .read_text(encoding="utf-8")
+    )
+
+    statements = [s.strip() for s in sql_text.split(";\n") if s.strip()]
+    for i, statement in enumerate(statements, start=1):
+        first_line = statement.splitlines()[0][:80]
+        print(f"[{i}/{len(statements)}] {first_line}...")
+        spark.sql(statement)
+
+    print(f"[OK] {file_name}: {len(statements)} consultas executadas")
+    return len(statements)

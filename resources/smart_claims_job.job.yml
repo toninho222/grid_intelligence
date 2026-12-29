@@ -40,6 +40,28 @@ resources:
               - "${var.volume}"
           environment_key: default
 
+        - task_key: transform_silver
+          depends_on:
+            - task_key: ingest_bronze
+          python_wheel_task:
+            package_name: grid_intelligence
+            entry_point: main
+            parameters:
+              - "--sql-file"
+              - "02_transform_silver.sql"
+          environment_key: default
+
+        - task_key: transform_gold
+          depends_on:
+            - task_key: transform_silver
+          python_wheel_task:
+            package_name: grid_intelligence
+            entry_point: main
+            parameters:
+              - "--sql-file"
+              - "03_transform_gold.sql"
+          environment_key: default
+
       environments:
         - environment_key: default
           spec:
