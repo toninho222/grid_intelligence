@@ -8,6 +8,8 @@ Projeto Databricks (Declarative Automation Bundle) configurado para Windows, VS 
   * `smart_claims.py`: Ingestão completa dos CSVs do Volume para `smart_claims_dev.01_bronze`.
   * `main.py`: Entrypoint do wheel (`main`) chamado pelo job.
 * `src/sql/01_ingest_bronze.sql`: Versão SQL da ingestão Bronze completa (com `_ingested_at` e `_source_file`).
+* `src/sql/02_transform_silver.sql`: Transformação SQL da camada Silver (`02_silver.{claims, customers, policies}`).
+* `src/sql/03_transform_gold.sql`: Transformação SQL da camada Gold (Star Schema, marts agregados e OBT em `03_gold`).
 * `scripts/check_claims.py`: Script local para consultar a contagem de linhas no SQL Warehouse via profile do CLI.
 * `resources/smart_claims_job.job.yml`: Definição do Lakeflow Job serverless (`smart_claims_bronze_job`).
 * `tests/`: Testes unitários (`pytest`).
@@ -39,5 +41,7 @@ Projeto Databricks (Declarative Automation Bundle) configurado para Windows, VS 
 
 * Volume de origem: `/Volumes/smart_claims_dev/00_landing/sql_server/` (`claims.csv`, `customers.csv`, `policies.csv`)
 * Tabelas Bronze: `smart_claims_dev.01_bronze.{claims, customers, policies}`
+* Tabelas Silver: `smart_claims_dev.02_silver.{claims, customers, policies}`
+* Tabelas Gold: `smart_claims_dev.03_gold.{dim_date, dim_customer, dim_policy, fact_claims, agg_claims_monthly, agg_portfolio_loss_ratio, obt_claims_analytics}`
 * Notebooks organizados no Workspace, na pasta `smart_claims/` do usuário.
 
